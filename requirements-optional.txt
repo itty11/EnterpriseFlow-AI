@@ -1,0 +1,6 @@
+# Better retrieval (set EMBEDDINGS_BACKEND=auto or sbert). Needs internet on first run to download the model.
+sentence-transformers>=2.7
+# Hosted LLM for routing and wording (set LLM_PROVIDER=anthropic and ANTHROPIC_API_KEY).
+anthropic>=0.40
+# 3-class sentiment model (set SENTIMENT_BACKEND=hf).
+transformers>=4.40

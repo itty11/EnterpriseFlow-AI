@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ef
+      POSTGRES_PASSWORD: ef
+      POSTGRES_DB: enterpriseflow
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ef -d enterpriseflow"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgresql+psycopg2://ef:ef@db:5432/enterpriseflow
+      READONLY_DATABASE_URL: postgresql+psycopg2://agent_ro:agent_ro_pw@db:5432/enterpriseflow
+      AUTO_SEED: "true"
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["8000:8000"]
+
+  dashboard:
+    build: .
+    command: ["streamlit", "run", "dashboard.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    environment:
+      API_URL: http://api:8000
+    depends_on: [api]
+    ports: ["8501:8501"]
+
+volumes:
+  pgdata:
