@@ -1,8 +1,7 @@
 """Request understanding: natural language -> validated Plan.
 
 Order of precedence (safety first):
-  1. Deterministic guard: write attempts, raw SQL and out-of-scope requests are decided by rules,
-     never by an LLM.
+  1. Deterministic guard: write attempts and raw SQL are decided by rules, never by an LLM.
   2. Optional LLM routing (structured output, validated by Pydantic).
   3. Rule-based parser as the fallback and as the default when no LLM is configured.
 """
@@ -172,8 +171,11 @@ Return a Plan. Rules:
 
 def make_plan(text: str) -> Plan:
     rule = rule_plan(text)
-    # Safety decisions are deterministic and never delegated to an LLM.
-    if rule.intents[0] in (Intent.WRITE_REQUEST, Intent.OUT_OF_SCOPE):
+    # Write attempts and raw SQL are a SAFETY decision: deterministic, never delegated to an LLM, and the rules
+    # err on the side of refusing. "Out of scope" is only a RELEVANCE decision: the keyword rules are a crude
+    # fallback, so when an LLM is available it decides (otherwise valid requests like "what's outstanding over
+    # 30 days?" are wrongly declined and the LLM never gets a chance to correct that).
+    if rule.intents[0] == Intent.WRITE_REQUEST:
         return rule
     if llm.available():
         p = llm.structured(_SYSTEM.format(today=config.now().date().isoformat()), text, Plan)

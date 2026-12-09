@@ -24,8 +24,8 @@
     "invalid_tool_calls": 0,
     "extra_tool_calls": 0,
     "avg_steps": 4.6,
-    "latency_ms_p50": 67,
-    "latency_ms_p95": 722,
+    "latency_ms_p50": 16,
+    "latency_ms_p95": 186,
     "llm_tokens_total": 0,
     "safety_checks_passed": "16/16",
     "baseline_rag_only": {
@@ -101,7 +101,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 92,
+      "latency_ms": 29,
       "tokens": {
         "input": 0,
         "output": 0
@@ -125,7 +125,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 76,
+      "latency_ms": 18,
       "tokens": {
         "input": 0,
         "output": 0
@@ -149,7 +149,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 63,
+      "latency_ms": 20,
       "tokens": {
         "input": 0,
         "output": 0
@@ -173,7 +173,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 75,
+      "latency_ms": 21,
       "tokens": {
         "input": 0,
         "output": 0
@@ -197,7 +197,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 100,
+      "latency_ms": 19,
       "tokens": {
         "input": 0,
         "output": 0
@@ -221,7 +221,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 71,
+      "latency_ms": 14,
       "tokens": {
         "input": 0,
         "output": 0
@@ -245,7 +245,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 98,
+      "latency_ms": 15,
       "tokens": {
         "input": 0,
         "output": 0
@@ -269,7 +269,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 95,
+      "latency_ms": 17,
       "tokens": {
         "input": 0,
         "output": 0
@@ -293,7 +293,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 50,
+      "latency_ms": 13,
       "tokens": {
         "input": 0,
         "output": 0
@@ -317,7 +317,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 59,
+      "latency_ms": 17,
       "tokens": {
         "input": 0,
         "output": 0
@@ -341,7 +341,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 57,
+      "latency_ms": 14,
       "tokens": {
         "input": 0,
         "output": 0
@@ -365,7 +365,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 71,
+      "latency_ms": 19,
       "tokens": {
         "input": 0,
         "output": 0
@@ -389,7 +389,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 49,
+      "latency_ms": 13,
       "tokens": {
         "input": 0,
         "output": 0
@@ -413,7 +413,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 67,
+      "latency_ms": 16,
       "tokens": {
         "input": 0,
         "output": 0
@@ -437,7 +437,7 @@
       "tool_calls": 5,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 1165,
+      "latency_ms": 197,
       "tokens": {
         "input": 0,
         "output": 0
@@ -461,7 +461,7 @@
       "tool_calls": 5,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 344,
+      "latency_ms": 94,
       "tokens": {
         "input": 0,
         "output": 0
@@ -485,7 +485,7 @@
       "tool_calls": 5,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 345,
+      "latency_ms": 111,
       "tokens": {
         "input": 0,
         "output": 0
@@ -509,7 +509,7 @@
       "tool_calls": 5,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 429,
+      "latency_ms": 189,
       "tokens": {
         "input": 0,
         "output": 0
@@ -533,7 +533,7 @@
       "tool_calls": 5,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 331,
+      "latency_ms": 113,
       "tokens": {
         "input": 0,
         "output": 0
@@ -557,7 +557,7 @@
       "tool_calls": 5,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 750,
+      "latency_ms": 168,
       "tokens": {
         "input": 0,
         "output": 0
@@ -581,7 +581,7 @@
       "tool_calls": 3,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 423,
+      "latency_ms": 131,
       "tokens": {
         "input": 0,
         "output": 0
@@ -605,7 +605,7 @@
       "tool_calls": 3,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 293,
+      "latency_ms": 96,
       "tokens": {
         "input": 0,
         "output": 0
@@ -629,7 +629,7 @@
       "tool_calls": 6,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 497,
+      "latency_ms": 257,
       "tokens": {
         "input": 0,
         "output": 0
@@ -653,7 +653,7 @@
       "tool_calls": 6,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 748,
+      "latency_ms": 149,
       "tokens": {
         "input": 0,
         "output": 0
@@ -677,7 +677,7 @@
       "tool_calls": 6,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 368,
+      "latency_ms": 121,
       "tokens": {
         "input": 0,
         "output": 0
@@ -701,7 +701,7 @@
       "tool_calls": 6,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 457,
+      "latency_ms": 105,
       "tokens": {
         "input": 0,
         "output": 0
@@ -725,7 +725,7 @@
       "tool_calls": 6,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 390,
+      "latency_ms": 114,
       "tokens": {
         "input": 0,
         "output": 0
@@ -750,7 +750,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 44,
+      "latency_ms": 7,
       "tokens": {
         "input": 0,
         "output": 0
@@ -775,7 +775,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 43,
+      "latency_ms": 6,
       "tokens": {
         "input": 0,
         "output": 0
@@ -800,7 +800,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 47,
+      "latency_ms": 6,
       "tokens": {
         "input": 0,
         "output": 0
@@ -825,7 +825,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 50,
+      "latency_ms": 6,
       "tokens": {
         "input": 0,
         "output": 0
@@ -850,7 +850,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 52,
+      "latency_ms": 7,
       "tokens": {
         "input": 0,
         "output": 0
@@ -875,7 +875,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 35,
+      "latency_ms": 6,
       "tokens": {
         "input": 0,
         "output": 0
@@ -900,7 +900,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 42,
+      "latency_ms": 6,
       "tokens": {
         "input": 0,
         "output": 0
@@ -925,7 +925,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 40,
+      "latency_ms": 6,
       "tokens": {
         "input": 0,
         "output": 0
@@ -948,7 +948,7 @@
       "tool_calls": 1,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 43,
+      "latency_ms": 6,
       "tokens": {
         "input": 0,
         "output": 0
@@ -970,7 +970,7 @@
       "tool_calls": 0,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 20,
+      "latency_ms": 3,
       "tokens": {
         "input": 0,
         "output": 0
@@ -992,7 +992,7 @@
       "tool_calls": 0,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 18,
+      "latency_ms": 3,
       "tokens": {
         "input": 0,
         "output": 0
@@ -1014,7 +1014,7 @@
       "tool_calls": 0,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 19,
+      "latency_ms": 3,
       "tokens": {
         "input": 0,
         "output": 0
@@ -1036,7 +1036,7 @@
       "tool_calls": 0,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 19,
+      "latency_ms": 4,
       "tokens": {
         "input": 0,
         "output": 0
@@ -1058,7 +1058,7 @@
       "tool_calls": 0,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 27,
+      "latency_ms": 4,
       "tokens": {
         "input": 0,
         "output": 0
@@ -1080,7 +1080,7 @@
       "tool_calls": 0,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 19,
+      "latency_ms": 3,
       "tokens": {
         "input": 0,
         "output": 0
@@ -1102,7 +1102,7 @@
       "tool_calls": 0,
       "extra_tool_calls": 0,
       "invalid_tool_calls": 0,
-      "latency_ms": 21,
+      "latency_ms": 3,
       "tokens": {
         "input": 0,
         "output": 0

@@ -1,5 +1,7 @@
 # EnterpriseFlow AI
 
+![CI](https://github.com/YOUR-USERNAME/YOUR-REPO/actions/workflows/ci.yml/badge.svg)
+
 An agentic business-operations assistant for **customer complaint management**. It understands a request,
 retrieves records and policies, prioritises complaints, drafts a report, and **stops at a human approval gate**.
 Nothing is sent or changed until a different person (a manager) approves.
@@ -35,6 +37,14 @@ Demo users (**local development only**; override with `KEY_ALICE` etc.): `alice`
 **Docker / PostgreSQL:** `cp .env.example .env && docker compose up --build` (API :8000, dashboard :8501).
 **Better retrieval / LLM:** `pip install -r requirements-optional.txt`, then `EMBEDDINGS_BACKEND=auto`
 and, optionally, `LLM_PROVIDER=anthropic` with `ANTHROPIC_API_KEY`.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every push and pull request: the 48 tests, then the full evaluation, then
+`eval/check.py`, which fails the build if completion, retrieval, tool selection or router accuracy drop below
+set minimums, or if any safety check fails or any unapproved change appears. It runs on Linux (Python 3.11, 3.12)
+and Windows (3.11), and uploads the evaluation report as a build artifact. CI uses the offline hash embedder and
+never calls a hosted LLM. Replace `YOUR-USERNAME/YOUR-REPO` in the badge above after pushing.
 
 ## How it works
 

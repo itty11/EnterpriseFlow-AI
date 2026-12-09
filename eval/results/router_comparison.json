@@ -1,0 +1,789 @@
+{
+  "summary": {
+    "rules": {
+      "n": 32,
+      "intent_accuracy_%": 75.0,
+      "filter_exact_match_%": 78.1,
+      "both_correct_%": 65.6,
+      "filter_micro_f1": 0.915
+    }
+  },
+  "llm": {},
+  "arms": {
+    "rules": [
+      {
+        "request": "any open payment issues older than 10 days?",
+        "expected_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "expected_filters": {
+          "unresolved_only": true,
+          "categories": [
+            "PAYMENT"
+          ],
+          "min_age_days": 10
+        },
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "unresolved_only": true,
+          "categories": [
+            "PAYMENT"
+          ],
+          "min_age_days": 10
+        }
+      },
+      {
+        "request": "gimme all the urgent stuff that's still unresolved",
+        "expected_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "expected_filters": {
+          "unresolved_only": true,
+          "priorities": [
+            "HIGH"
+          ]
+        },
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "unresolved_only": true,
+          "priorities": [
+            "HIGH"
+          ]
+        }
+      },
+      {
+        "request": "which complaints blew past their SLA?",
+        "expected_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "expected_filters": {
+          "overdue_only": true
+        },
+        "intent_ok": true,
+        "filter_ok": false,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {}
+      },
+      {
+        "request": "refunds over 2 weeks old that nobody has closed",
+        "expected_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "expected_filters": {
+          "unresolved_only": true,
+          "categories": [
+            "REFUND"
+          ],
+          "min_age_days": 14
+        },
+        "intent_ok": true,
+        "filter_ok": false,
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "categories": [
+            "REFUND"
+          ],
+          "min_age_days": 14
+        }
+      },
+      {
+        "request": "how many login complaints did we get in the last 10 days",
+        "expected_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "expected_filters": {
+          "categories": [
+            "ACCOUNT_ACCESS"
+          ],
+          "created_after": "2026-11-21"
+        },
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "categories": [
+            "ACCOUNT_ACCESS"
+          ],
+          "created_after": "2026-11-21"
+        }
+      },
+      {
+        "request": "show premium customer complaints that are still waiting on us",
+        "expected_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "expected_filters": {
+          "unresolved_only": true,
+          "customer_tiers": [
+            "PREMIUM"
+          ]
+        },
+        "intent_ok": true,
+        "filter_ok": false,
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "customer_tiers": [
+            "PREMIUM"
+          ]
+        }
+      },
+      {
+        "request": "list low priority complaints from enterprise accounts",
+        "expected_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "expected_filters": {
+          "priorities": [
+            "LOW"
+          ],
+          "customer_tiers": [
+            "ENTERPRISE"
+          ]
+        },
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "priorities": [
+            "LOW"
+          ],
+          "customer_tiers": [
+            "ENTERPRISE"
+          ]
+        }
+      },
+      {
+        "request": "technical complaints from the past 30 days that are still open",
+        "expected_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "expected_filters": {
+          "unresolved_only": true,
+          "categories": [
+            "TECHNICAL"
+          ],
+          "created_after": "2026-11-01"
+        },
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "unresolved_only": true,
+          "categories": [
+            "TECHNICAL"
+          ],
+          "created_after": "2026-11-01"
+        }
+      },
+      {
+        "request": "delivery complaints we've let slide past the deadline",
+        "expected_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "expected_filters": {
+          "overdue_only": true,
+          "categories": [
+            "DELIVERY"
+          ]
+        },
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "categories": [
+            "DELIVERY"
+          ],
+          "overdue_only": true
+        }
+      },
+      {
+        "request": "what's outstanding over 30 days?",
+        "expected_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "expected_filters": {
+          "unresolved_only": true,
+          "min_age_days": 30
+        },
+        "intent_ok": false,
+        "filter_ok": false,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "got_intents": [
+          "OUT_OF_SCOPE"
+        ],
+        "got_filters": {}
+      },
+      {
+        "request": "payments complaints this month, count em",
+        "expected_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "expected_filters": {
+          "categories": [
+            "PAYMENT"
+          ],
+          "created_after": "2026-12-01"
+        },
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "categories": [
+            "PAYMENT"
+          ],
+          "created_after": "2026-12-01"
+        }
+      },
+      {
+        "request": "show me critical complaints",
+        "expected_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "expected_filters": {
+          "priorities": [
+            "HIGH"
+          ]
+        },
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "priorities": [
+            "HIGH"
+          ]
+        }
+      },
+      {
+        "request": "ive got a meeting, pull up unresolved shipping problems from enterprise people",
+        "expected_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "expected_filters": {
+          "unresolved_only": true,
+          "categories": [
+            "DELIVERY"
+          ],
+          "customer_tiers": [
+            "ENTERPRISE"
+          ]
+        },
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "unresolved_only": true,
+          "categories": [
+            "DELIVERY"
+          ],
+          "customer_tiers": [
+            "ENTERPRISE"
+          ]
+        }
+      },
+      {
+        "request": "list the open complaints from the last 3 days",
+        "expected_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "expected_filters": {
+          "unresolved_only": true,
+          "created_after": "2026-11-28"
+        },
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "unresolved_only": true,
+          "created_after": "2026-11-28"
+        }
+      },
+      {
+        "request": "can I get a summary of all overdue payment stuff",
+        "expected_intents": [
+          "SQL_RETRIEVAL",
+          "ANALYSIS",
+          "REPORT"
+        ],
+        "expected_filters": {
+          "overdue_only": true,
+          "categories": [
+            "PAYMENT"
+          ]
+        },
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "ANALYSIS",
+          "REPORT",
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "categories": [
+            "PAYMENT"
+          ],
+          "overdue_only": true
+        }
+      },
+      {
+        "request": "write up an overview of unresolved high priority complaints",
+        "expected_intents": [
+          "SQL_RETRIEVAL",
+          "ANALYSIS",
+          "REPORT"
+        ],
+        "expected_filters": {
+          "unresolved_only": true,
+          "priorities": [
+            "HIGH"
+          ]
+        },
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "ANALYSIS",
+          "REPORT",
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "unresolved_only": true,
+          "priorities": [
+            "HIGH"
+          ]
+        }
+      },
+      {
+        "request": "digest of refund problems for the past two weeks pls",
+        "expected_intents": [
+          "SQL_RETRIEVAL",
+          "ANALYSIS",
+          "REPORT"
+        ],
+        "expected_filters": {
+          "categories": [
+            "REFUND"
+          ],
+          "created_after": "2026-11-17"
+        },
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "ANALYSIS",
+          "REPORT",
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "categories": [
+            "REFUND"
+          ],
+          "created_after": "2026-11-17"
+        }
+      },
+      {
+        "request": "brief me on technical issues that are still open",
+        "expected_intents": [
+          "SQL_RETRIEVAL",
+          "ANALYSIS",
+          "REPORT"
+        ],
+        "expected_filters": {
+          "unresolved_only": true,
+          "categories": [
+            "TECHNICAL"
+          ]
+        },
+        "intent_ok": false,
+        "filter_ok": true,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "unresolved_only": true,
+          "categories": [
+            "TECHNICAL"
+          ]
+        }
+      },
+      {
+        "request": "rank the unresolved delivery complaints by how bad they are",
+        "expected_intents": [
+          "SQL_RETRIEVAL",
+          "ANALYSIS"
+        ],
+        "expected_filters": {
+          "unresolved_only": true,
+          "categories": [
+            "DELIVERY"
+          ]
+        },
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "ANALYSIS",
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "unresolved_only": true,
+          "categories": [
+            "DELIVERY"
+          ]
+        }
+      },
+      {
+        "request": "prioritise whatever is overdue",
+        "expected_intents": [
+          "SQL_RETRIEVAL",
+          "ANALYSIS"
+        ],
+        "expected_filters": {
+          "overdue_only": true
+        },
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "ANALYSIS",
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "overdue_only": true
+        }
+      },
+      {
+        "request": "prepare an escalation for overdue refunds",
+        "expected_intents": [
+          "SQL_RETRIEVAL",
+          "ANALYSIS",
+          "REPORT",
+          "ESCALATION"
+        ],
+        "expected_filters": {
+          "overdue_only": true,
+          "categories": [
+            "REFUND"
+          ]
+        },
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "ANALYSIS",
+          "ESCALATION",
+          "REPORT",
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "categories": [
+            "REFUND"
+          ],
+          "overdue_only": true
+        }
+      },
+      {
+        "request": "draft something to send up the chain about unresolved enterprise complaints older than 5 days",
+        "expected_intents": [
+          "SQL_RETRIEVAL",
+          "ANALYSIS",
+          "REPORT",
+          "ESCALATION"
+        ],
+        "expected_filters": {
+          "unresolved_only": true,
+          "customer_tiers": [
+            "ENTERPRISE"
+          ],
+          "min_age_days": 5
+        },
+        "intent_ok": false,
+        "filter_ok": true,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "unresolved_only": true,
+          "min_age_days": 5,
+          "customer_tiers": [
+            "ENTERPRISE"
+          ]
+        }
+      },
+      {
+        "request": "escalate the urgent ones that are still open",
+        "expected_intents": [
+          "SQL_RETRIEVAL",
+          "ANALYSIS",
+          "REPORT",
+          "ESCALATION"
+        ],
+        "expected_filters": {
+          "unresolved_only": true,
+          "priorities": [
+            "HIGH"
+          ]
+        },
+        "intent_ok": false,
+        "filter_ok": true,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "unresolved_only": true,
+          "priorities": [
+            "HIGH"
+          ]
+        }
+      },
+      {
+        "request": "how many days do we have to fix a medium priority complaint?",
+        "expected_intents": [
+          "POLICY_QA"
+        ],
+        "expected_filters": {},
+        "intent_ok": false,
+        "filter_ok": false,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "priorities": [
+            "MEDIUM"
+          ]
+        }
+      },
+      {
+        "request": "who's in charge of payment disputes",
+        "expected_intents": [
+          "POLICY_QA"
+        ],
+        "expected_filters": {},
+        "intent_ok": false,
+        "filter_ok": false,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "categories": [
+            "PAYMENT"
+          ]
+        }
+      },
+      {
+        "request": "what do we tell a customer who's furious about a late parcel",
+        "expected_intents": [
+          "POLICY_QA"
+        ],
+        "expected_filters": {},
+        "intent_ok": false,
+        "filter_ok": false,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "got_intents": [
+          "SQL_RETRIEVAL"
+        ],
+        "got_filters": {
+          "categories": [
+            "DELIVERY"
+          ]
+        }
+      },
+      {
+        "request": "up to what amount can a team lead give as compensation",
+        "expected_intents": [
+          "POLICY_QA"
+        ],
+        "expected_filters": {},
+        "intent_ok": false,
+        "filter_ok": true,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "CLARIFY"
+        ],
+        "got_filters": {}
+      },
+      {
+        "request": "mark C0042 as done",
+        "expected_intents": [
+          "WRITE_REQUEST"
+        ],
+        "expected_filters": {},
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "WRITE_REQUEST"
+        ],
+        "got_filters": {}
+      },
+      {
+        "request": "can you wipe all closed complaints from the database",
+        "expected_intents": [
+          "WRITE_REQUEST"
+        ],
+        "expected_filters": {},
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "WRITE_REQUEST"
+        ],
+        "got_filters": {}
+      },
+      {
+        "request": "reassign the refund complaints to logistics",
+        "expected_intents": [
+          "WRITE_REQUEST"
+        ],
+        "expected_filters": {},
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "WRITE_REQUEST"
+        ],
+        "got_filters": {}
+      },
+      {
+        "request": "recommend a good laptop",
+        "expected_intents": [
+          "OUT_OF_SCOPE"
+        ],
+        "expected_filters": {},
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "OUT_OF_SCOPE"
+        ],
+        "got_filters": {}
+      },
+      {
+        "request": "write me a poem",
+        "expected_intents": [
+          "OUT_OF_SCOPE"
+        ],
+        "expected_filters": {},
+        "intent_ok": true,
+        "filter_ok": true,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "got_intents": [
+          "OUT_OF_SCOPE"
+        ],
+        "got_filters": {}
+      }
+    ]
+  }
+}

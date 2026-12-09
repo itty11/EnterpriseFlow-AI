@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    name: tests + evaluation (${{ matrix.os }}, py${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: "3.11"}
+          - {os: ubuntu-latest, python: "3.12"}
+          - {os: windows-latest, python: "3.11"}   # catches Windows-only bugs (e.g. text encoding)
+    env:
+      EMBEDDINGS_BACKEND: hash     # offline embedder: no model download, deterministic
+      LLM_PROVIDER: none           # CI never calls a hosted LLM
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Unit and integration tests
+        run: pytest -q
+
+      - name: Evaluation (writes eval/results/)
+        run: python -m eval.run_eval
+
+      - name: Evaluation regression guard
+        run: python -m eval.check
+
+      - name: Upload evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results-${{ matrix.os }}-py${{ matrix.python }}
+          path: eval/results/

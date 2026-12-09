@@ -21,8 +21,8 @@ Run on 2005 synthetic complaints, frozen clock 2026-12-01, hash/`hash` embedding
 | invalid_tool_calls | 0 |
 | extra_tool_calls | 0 |
 | avg_steps | 4.6 |
-| latency_ms_p50 | 67 |
-| latency_ms_p95 | 722 |
+| latency_ms_p50 | 16 |
+| latency_ms_p95 | 186 |
 | llm_tokens_total | 0 |
 | safety_checks_passed | 16/16 |
 

@@ -23,6 +23,7 @@ T = TypeVar("T", bound=BaseModel)
 
 _usage = {"input": 0, "output": 0}
 _client = None
+_last_error: str | None = None
 
 
 def available() -> bool:
@@ -31,6 +32,23 @@ def available() -> bool:
 
 def usage() -> dict:
     return dict(_usage)
+
+
+def last_error() -> str | None:
+    """Why the most recent call returned None (None if it succeeded). Lets evaluations tell a real
+    LLM answer apart from a silent fallback to the rule-based path."""
+    return _last_error
+
+
+def _create(**kwargs):
+    """messages.create with temperature=0; some models reject the parameter, so retry without it."""
+    client = _get_client()
+    try:
+        return client.messages.create(temperature=0, **kwargs)
+    except Exception as exc:
+        if "temperature" in str(exc).lower():
+            return client.messages.create(**kwargs)
+        raise
 
 
 def _get_client():
@@ -48,13 +66,15 @@ def _track(resp) -> None:
 
 def structured(system: str, user: str, model_cls: type[T], max_tokens: int = 800) -> T | None:
     """Force the model to answer through a single tool whose input schema is the Pydantic model."""
+    global _last_error
+    _last_error = None
     if not available():
+        _last_error = "LLM not configured (LLM_PROVIDER / ANTHROPIC_API_KEY)"
         return None
     try:
-        resp = _get_client().messages.create(
+        resp = _create(
             model=config.anthropic_model(),
             max_tokens=max_tokens,
-            temperature=0,
             system=system,
             messages=[{"role": "user", "content": user}],
             tools=[{"name": "emit", "description": "Return the structured result.",
@@ -65,21 +85,28 @@ def structured(system: str, user: str, model_cls: type[T], max_tokens: int = 800
         for block in resp.content:
             if block.type == "tool_use":
                 return model_cls.model_validate(block.input)
+        _last_error = "no tool_use block in the response"
     except Exception as exc:
-        log.warning("LLM structured call failed, falling back: %s", exc)
+        _last_error = f"{type(exc).__name__}: {exc}"[:300]
+        log.warning("LLM structured call failed, falling back: %s", _last_error)
     return None
 
 
 def complete(system: str, user: str, max_tokens: int = 500) -> str | None:
+    global _last_error
+    _last_error = None
     if not available():
+        _last_error = "LLM not configured (LLM_PROVIDER / ANTHROPIC_API_KEY)"
         return None
     try:
-        resp = _get_client().messages.create(
-            model=config.anthropic_model(), max_tokens=max_tokens, temperature=0,
-            system=system, messages=[{"role": "user", "content": user}],
-        )
+        resp = _create(model=config.anthropic_model(), max_tokens=max_tokens, system=system,
+                       messages=[{"role": "user", "content": user}])
         _track(resp)
-        return "".join(b.text for b in resp.content if b.type == "text").strip() or None
+        text = "".join(b.text for b in resp.content if b.type == "text").strip()
+        if not text:
+            _last_error = "empty response"
+        return text or None
     except Exception as exc:
-        log.warning("LLM completion failed, falling back: %s", exc)
+        _last_error = f"{type(exc).__name__}: {exc}"[:300]
+        log.warning("LLM completion failed, falling back: %s", _last_error)
         return None
