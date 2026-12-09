@@ -1,6 +1,6 @@
 # EnterpriseFlow AI
 
-![CI](https://github.com/YOUR-USERNAME/YOUR-REPO/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/itty11/EnterpriseFlow-AI/actions/workflows/ci.yml/badge.svg)
 
 An agentic business-operations assistant for **customer complaint management**. It understands a request,
 retrieves records and policies, prioritises complaints, drafts a report, and **stops at a human approval gate**.
